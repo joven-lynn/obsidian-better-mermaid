@@ -49,8 +49,10 @@ Then copy `main.js`, `manifest.json`, and `styles.css` to the plugin folder.
 | -------------------- | --------------------------------------- | --------- |
 | Language             | UI language (English / 中文)              | English   |
 | Enable click to zoom | Toggle the click-to-zoom feature on/off | On        |
+| Enhance readability  | Thicken lines; dark mode: brighten lines & darken subgraphs (off = match reading view) | On |
 | Modal width          | Width of the modal (% of viewport)      | 80%       |
 | Modal height         | Height of the modal (% of viewport)     | 80%       |
+| Default zoom level   | Initial zoom when opening a diagram     | 100%      |
 | Custom CSS           | CSS rules injected into Obsidian        | *(empty)* |
 
 Each slider has a reset button to restore default values.

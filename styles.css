@@ -29,6 +29,11 @@ div.mermaid {
   white-space: normal;
 }
 
+/* Line thickness & dark-mode contrast enhancements (stroke-width, edge
+   brightening, subgraph darkening) are injected dynamically by main.ts
+   (injectCSS) so they can be toggled by the "Enhance diagram readability"
+   setting; when disabled, the modal matches reading view colors exactly. */
+
 .better-mermaid-svg {
   /* The SVG must not get static width/height/max constraints here: modal.ts
      sizes it precisely (fit-to-viewport × zoom level) so vector content is

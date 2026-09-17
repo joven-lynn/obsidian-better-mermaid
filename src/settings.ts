@@ -9,6 +9,7 @@ export interface BetterMermaidSettings {
   modalWidthPercent: number;
   modalHeightPercent: number;
   defaultZoomLevel: number;
+  enhanceReadability: boolean;
 }
 
 export const DEFAULT_SETTINGS: BetterMermaidSettings = {
@@ -18,6 +19,7 @@ export const DEFAULT_SETTINGS: BetterMermaidSettings = {
   modalWidthPercent: 80,
   modalHeightPercent: 80,
   defaultZoomLevel: 100,
+  enhanceReadability: true,
 };
 
 const STRINGS: Record<string, Record<string, string>> = {
@@ -46,6 +48,8 @@ const STRINGS: Record<string, Record<string, string>> = {
     savePng: 'Save PNG',
     savedToVault: 'Saved to vault: ',
     pngSaveFailed: 'Failed to save PNG',
+    enhanceReadability: 'Enhance diagram readability',
+    enhanceReadabilityDesc: 'Thicken connector lines and, in dark mode, brighten lines and darken subgraph backgrounds. Turn off to match reading view colors exactly',
   },
   zh: {
     settingsTitle: 'Better Mermaid 设置',
@@ -72,6 +76,8 @@ const STRINGS: Record<string, Record<string, string>> = {
     savePng: '保存 PNG',
     savedToVault: '已保存到仓库: ',
     pngSaveFailed: 'PNG 保存失败',
+    enhanceReadability: '增强图表可读性',
+    enhanceReadabilityDesc: '加粗连线，并在深色模式下提亮连线、暗色化 subgraph 区块。关闭后弹窗配色与阅读视图完全一致',
   },
 };
 
@@ -130,6 +136,11 @@ export class BetterMermaidSettingTab extends PluginSettingTab {
             name: this.t('enableClickToZoom'),
             desc: this.t('enableClickToZoomDesc'),
             control: { type: 'toggle', key: 'enableClickToZoom' },
+          },
+          {
+            name: this.t('enhanceReadability'),
+            desc: this.t('enhanceReadabilityDesc'),
+            control: { type: 'toggle', key: 'enhanceReadability' },
           },
           {
             name: this.t('modalWidth'),
@@ -193,13 +204,17 @@ export class BetterMermaidSettingTab extends PluginSettingTab {
     return settings[key];
   }
 
-  setControlValue(key: string, value: unknown): Promise<void> {
+  async setControlValue(key: string, value: unknown): Promise<void> {
     const settings = this.plugin.settings as unknown as Record<
       string,
       unknown
     >;
     settings[key] = value;
     // Persist and re-inject the generated CSS (custom CSS / modal size).
-    return this.plugin.saveSettings();
+    await this.plugin.saveSettings();
+    // Re-render the tab so the UI switches to the new language immediately.
+    if (key === 'language') {
+      this.update();
+    }
   }
 }

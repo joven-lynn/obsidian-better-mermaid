@@ -216,25 +216,26 @@ export class MermaidImageModal extends Modal {
 
   private onWheel = (e: WheelEvent) => {
     e.preventDefault();
-    if (e.ctrlKey) {
-      const rect = this.viewport.getBoundingClientRect();
-      const mx = e.clientX - rect.left - rect.width / 2;
-      const my = e.clientY - rect.top - rect.height / 2;
-      const factor = 1 - e.deltaY * 0.005;
-      const newScale = this.clampScale(this.scale * factor);
-      const ratio = newScale / this.scale;
-      this.panX = mx + (this.panX - mx) * ratio;
-      this.panY = my + (this.panY - my) * ratio;
-      this.scale = newScale;
-      this.applyView();
-      this.syncZoomDisplay(newScale);
-    } else if (e.shiftKey) {
+    if (e.shiftKey && !e.ctrlKey) {
+      // Shift + wheel pans horizontally; plain wheel zooms (pan is done
+      // by dragging).
       this.panX -= e.deltaY;
       this.updateTransform();
-    } else {
-      this.panY -= e.deltaY;
-      this.updateTransform();
+      return;
     }
+    // Zoom anchored at the cursor position. Also covers trackpad pinch
+    // gestures, which arrive as Ctrl + wheel.
+    const rect = this.viewport.getBoundingClientRect();
+    const mx = e.clientX - rect.left - rect.width / 2;
+    const my = e.clientY - rect.top - rect.height / 2;
+    const factor = 1 - e.deltaY * 0.005;
+    const newScale = this.clampScale(this.scale * factor);
+    const ratio = newScale / this.scale;
+    this.panX = mx + (this.panX - mx) * ratio;
+    this.panY = my + (this.panY - my) * ratio;
+    this.scale = newScale;
+    this.applyView();
+    this.syncZoomDisplay(newScale);
   };
 
   private onPointerDown = (e: PointerEvent) => {
